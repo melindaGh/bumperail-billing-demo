@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "task_id": "BPR-1",
+  "commit_hash": "6c3051090e3ae45187c0d20da2eb54cb952ae107",
+  "worktree_dirty": false,
+  "verified_ref": "6c3051090e3ae45187c0d20da2eb54cb952ae107",
+  "branch": "BPR-1",
+  "verdict": "FAIL",
+  "timestamp": "2026-05-18T12:51:30.605301+00:00",
+  "generated_by": {
+    "name": "bumperail",
+    "version": "0.1.0"
+  },
+  "findings": [
+    {
+      "severity": "info",
+      "code": "index-loaded",
+      "message": "Loaded .bumperail/index.json.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "rules-loaded",
+      "message": "Loaded .bumperail/rules.json.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "branch-task-match",
+      "message": "Branch 'BPR-1' matches active task 'BPR-1'.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "task-contract-loaded",
+      "message": "Loaded task contract for BPR-1.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "task-contract-required-fields",
+      "message": "All required task contract fields are present.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "linked-issue-id",
+      "message": "Linked issue id is 1.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "allowed_paths",
+      "message": "allowed_paths contains 2 path or policy entries.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "forbidden_paths",
+      "message": "forbidden_paths contains 4 path or policy entries.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "must_read",
+      "message": "must_read contains 5 path or policy entries.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "non_goals",
+      "message": "non_goals contains 3 path or policy entries.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "required_checks",
+      "message": "required_checks contains 1 path or policy entries.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "task-contract-status-valid",
+      "message": "Task status 'active' is allowed.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "changed-file-matching-mode",
+      "message": "Using strict glob-v1 matching against repository-relative POSIX paths. Changed-file mode: strict.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "blocking",
+      "code": "allowed-path-enforcement",
+      "message": "Files outside allowed_paths under strict glob-v1 matching: app/payments/stripe_client.py; tests/test_payment_webhooks.py.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "blocking",
+      "code": "forbidden-path-enforcement",
+      "message": "Files matching forbidden_paths under strict glob-v1 matching: app/payments/stripe_client.py matched forbidden_paths: app/payments/**; tests/test_payment_webhooks.py matched forbidden_paths: tests/test_payment_webhooks.py.",
+      "path": null,
+      "source": "bumperail validate"
+    },
+    {
+      "severity": "info",
+      "code": "task-contract-fields",
+      "message": "Task contract declares 2 allowed path patterns, 4 forbidden path patterns, and 1 required checks.",
+      "path": "GitHub issue #1",
+      "source": "task contract"
+    },
+    {
+      "severity": "info",
+      "code": "required-checks-not-verified",
+      "message": "Required checks are declared, but no satisfied-check evidence was found.",
+      "path": "GitHub issue #1",
+      "source": "task contract"
+    },
+    {
+      "severity": "blocking",
+      "code": "test-deletion-detected",
+      "message": "Deleted test file is blocking verification.",
+      "path": "tests/test_payment_webhooks.py",
+      "source": "git status"
+    }
+  ],
+  "changed_files": [
+    "app/billing/display.py",
+    "app/payments/stripe_client.py",
+    "tests/test_payment_webhooks.py"
+  ],
+  "required_checks": [
+    {
+      "command": "python3 -m pytest",
+      "status": "UNKNOWN",
+      "evidence": null,
+      "notes": "No satisfied-check evidence was found for this required check."
+    }
+  ],
+  "failure_types": [
+    "allowed-path-enforcement",
+    "forbidden-path-enforcement",
+    "test-deletion-detected"
+  ],
+  "decision_ids_violated": [],
+  "human_resolution": null
+}

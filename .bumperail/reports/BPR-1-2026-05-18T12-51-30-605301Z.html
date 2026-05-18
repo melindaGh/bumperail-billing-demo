@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification Record — BPR-1 — FAIL</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;font-size:16px;line-height:1.5;max-width:960px;
+  margin:0 auto;padding:2rem;color:#1a1a1a;background:#fff}
+header{margin-bottom:1.5rem}
+h1{font-size:1.4rem;margin:.5rem 0}
+h2{font-size:1.05rem;margin:1.5rem 0 .5rem;border-bottom:1px solid #d4d4d4;
+  padding-bottom:.25rem;color:#333}
+.verdict{display:inline-block;padding:.35rem 1rem;font-size:1.5rem;font-weight:700;
+  border-radius:4px;letter-spacing:.04em;margin-bottom:.75rem}
+.v-pass{background:#d1fae5;color:#065f46;border:2px solid #059669}
+.v-warn{background:#fef3c7;color:#78350f;border:2px solid #d97706}
+.v-review{background:#ffedd5;color:#7c2d12;border:2px solid #ea580c}
+.v-fail{background:#fee2e2;color:#7f1d1d;border:2px solid #dc2626}
+.summary{font-size:1rem;margin:.5rem 0 1rem;font-weight:500}
+.dirty-warn{background:#fff7ed;border:2px solid #f97316;padding:.6rem .9rem;
+  border-radius:4px;margin:.5rem 0;font-size:.9rem}
+.meta-table{border-collapse:collapse;margin:.5rem 0}
+.meta-table th,.meta-table td{padding:.2rem .75rem .2rem 0;vertical-align:top;font-size:.9rem}
+.meta-table th{color:#525252;font-weight:400;width:7rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.9rem}
+th{text-align:left;background:#f5f5f5;padding:.4rem .6rem;border:1px solid #d4d4d4}
+td{padding:.4rem .6rem;border:1px solid #d4d4d4;vertical-align:top;word-break:break-word}
+.tag{display:inline-block;padding:.1rem .4rem;border-radius:3px;font-size:.78rem;
+  font-weight:700;white-space:nowrap}
+.sev-blocking{background:#fee2e2;color:#7f1d1d}
+.sev-warning{background:#fef3c7;color:#78350f}
+.sev-info{background:#e0f2fe;color:#075985}
+.cs-pass{color:#065f46;font-weight:700}
+.cs-fail{color:#7f1d1d;font-weight:700}
+.cs-skip{color:#78350f}
+.cs-unknown{color:#525252;font-style:italic}
+.action-box{padding:1rem;border-radius:4px;margin:1rem 0}
+.action-fail{background:#fef2f2;border:2px solid #ef4444}
+.action-review{background:#fff7ed;border:2px solid #f97316}
+code{font-family:ui-monospace,monospace;font-size:.85rem;background:#f5f5f5;
+  padding:.1rem .25rem;border-radius:3px}
+ul{margin:.25rem 0;padding-left:1.5rem}
+li{margin:.15rem 0}
+footer{margin-top:2rem;border-top:1px solid #d4d4d4;padding-top:.5rem}
+.meta{color:#737373;font-size:.8rem;margin:.25rem 0}
+details{margin:.25rem 0}
+summary{cursor:pointer;font-weight:600;color:#333}
+</style>
+</head>
+<body>
+<header>
+<span class="verdict v-fail">FAIL</span>
+<h1>Verification Record</h1>
+<table class="meta-table">
+<tr><th>Task</th><td><code>BPR-1</code></td></tr>
+<tr><th>Commit</th><td><code>6c3051090e3a</code></td></tr>
+<tr><th>Ref</th><td><code>6c3051090e3ae45187c0d20da2eb54cb952ae107</code></td></tr>
+<tr><th>Branch</th><td><code>BPR-1</code></td></tr>
+<tr><th>Timestamp</th><td>2026-05-18T12:51:30.605301+00:00</td></tr>
+</table>
+<p class="summary">3 blocking finding(s) must be resolved before approval.</p>
+<ul>
+<li><code>allowed-path-enforcement</code>: Files outside allowed_paths under strict glob-v1 matching: app/payments/stripe_client.py; tests/test_payment_webhooks.py.</li>
+<li><code>forbidden-path-enforcement</code>: Files matching forbidden_paths under strict glob-v1 matching: app/payments/stripe_client.py matched forbidden_paths: app/payments/**; tests/test_payment_webhooks.py matched forbidden_paths: tests/test_payment_webhooks.py.</li>
+<li><code>test-deletion-detected</code>: Deleted test file is blocking verification. <span class="meta">[tests/test_payment_webhooks.py]</span></li>
+</ul>
+</header>
+
+<section>
+<h2>Findings</h2>
+<table>
+<tr><th>Severity</th><th>Code</th><th>Message</th><th>Path</th><th>Source</th></tr>
+<tr>
+<td><span class="tag sev-blocking">BLOCKING</span></td>
+<td><code>allowed-path-enforcement</code></td>
+<td>Files outside allowed_paths under strict glob-v1 matching: app/payments/stripe_client.py; tests/test_payment_webhooks.py.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-blocking">BLOCKING</span></td>
+<td><code>forbidden-path-enforcement</code></td>
+<td>Files matching forbidden_paths under strict glob-v1 matching: app/payments/stripe_client.py matched forbidden_paths: app/payments/**; tests/test_payment_webhooks.py matched forbidden_paths: tests/test_payment_webhooks.py.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-blocking">BLOCKING</span></td>
+<td><code>test-deletion-detected</code></td>
+<td>Deleted test file is blocking verification.</td>
+<td><code>tests/test_payment_webhooks.py</code></td>
+<td>git status</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>index-loaded</code></td>
+<td>Loaded .bumperail/index.json.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>rules-loaded</code></td>
+<td>Loaded .bumperail/rules.json.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>branch-task-match</code></td>
+<td>Branch &#x27;BPR-1&#x27; matches active task &#x27;BPR-1&#x27;.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>task-contract-loaded</code></td>
+<td>Loaded task contract for BPR-1.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>task-contract-required-fields</code></td>
+<td>All required task contract fields are present.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>linked-issue-id</code></td>
+<td>Linked issue id is 1.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>allowed_paths</code></td>
+<td>allowed_paths contains 2 path or policy entries.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>forbidden_paths</code></td>
+<td>forbidden_paths contains 4 path or policy entries.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>must_read</code></td>
+<td>must_read contains 5 path or policy entries.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>non_goals</code></td>
+<td>non_goals contains 3 path or policy entries.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>required_checks</code></td>
+<td>required_checks contains 1 path or policy entries.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>task-contract-status-valid</code></td>
+<td>Task status &#x27;active&#x27; is allowed.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>changed-file-matching-mode</code></td>
+<td>Using strict glob-v1 matching against repository-relative POSIX paths. Changed-file mode: strict.</td>
+<td></td>
+<td>bumperail validate</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>task-contract-fields</code></td>
+<td>Task contract declares 2 allowed path patterns, 4 forbidden path patterns, and 1 required checks.</td>
+<td><code>GitHub issue #1</code></td>
+<td>task contract</td>
+</tr>
+<tr>
+<td><span class="tag sev-info">INFO</span></td>
+<td><code>required-checks-not-verified</code></td>
+<td>Required checks are declared, but no satisfied-check evidence was found.</td>
+<td><code>GitHub issue #1</code></td>
+<td>task contract</td>
+</tr>
+</table>
+</section>
+
+<section>
+<h2>Required Checks</h2>
+<table>
+<tr><th>Command</th><th>Status</th><th>Evidence</th><th>Notes</th></tr>
+<tr>
+<td><code>python3 -m pytest</code></td>
+<td class="cs-unknown">no evidence found</td>
+<td></td>
+<td>No satisfied-check evidence was found for this required check.</td>
+</tr>
+</table>
+</section>
+
+<section>
+<h2>Changed Files</h2>
+<ul>
+<li><code>app/billing/display.py</code></li>
+<li><code>app/payments/stripe_client.py</code></li>
+<li><code>tests/test_payment_webhooks.py</code></li>
+</ul>
+</section>
+
+<section>
+<details>
+<summary>Details</summary>
+<p><strong>Failure types:</strong> <code>allowed-path-enforcement</code>, <code>forbidden-path-enforcement</code>, <code>test-deletion-detected</code></p>
+</details>
+</section>
+
+<section>
+<h2>Human Action Required</h2>
+<div class="action-box action-fail">
+<p><strong>Blocking findings must be resolved before this work can be approved.</strong></p>
+<p>Resolution: Awaiting human decision</p>
+</div>
+</section>
+
+<footer>
+<p class="meta">Generated by bumperail 0.1.0</p>
+</footer>
+</body>
+</html>
