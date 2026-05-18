@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "task": {
+    "branch_match": "exact",
+    "changed_files_mode": "strict",
+    "path_matcher": "glob-v1",
+    "required_fields": [
+      "task_id",
+      "title",
+      "issue_id",
+      "status",
+      "allowed_paths",
+      "forbidden_paths",
+      "must_read",
+      "non_goals",
+      "required_checks"
+    ],
+    "valid_statuses": [
+      "draft",
+      "active",
+      "blocked",
+      "done",
+      "archived"
+    ]
+  },
+  "rules": [
+    {
+      "id": "task-branch-must-match",
+      "description": "When a task context is active, the current branch must match the task id exactly.",
+      "severity": "required"
+    },
+    {
+      "id": "task-must-declare-scope",
+      "description": "Every active task contract must define allowed paths, forbidden paths, must-read context, and non-goals.",
+      "severity": "required"
+    },
+    {
+      "id": "changed-files-must-stay-in-scope",
+      "description": "Changed files must match allowed paths and must not match forbidden paths under strict glob-v1 semantics.",
+      "severity": "required"
+    }
+  ]
+}
+

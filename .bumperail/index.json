@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "repository": {
+    "name": "bumperail-billing-demo",
+    "product": "Bumperail Billing Demo",
+    "status": "active",
+    "default_branch": "main"
+  },
+  "paths": {
+    "rules": ".bumperail/rules.json",
+    "decisions": ".bumperail/decisions.json",
+    "tasks": ".bumperail/tasks",
+    "context": ".bumperail/context",
+    "reports": ".bumperail/reports"
+  }
+}
+
