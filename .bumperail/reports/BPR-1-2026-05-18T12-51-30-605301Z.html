@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Safety Report — BPR-1 — Problems found</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px;
+  line-height:1.55;max-width:920px;margin:0 auto;padding:2rem;color:#18181b;background:#fafafa}
+header{margin-bottom:1.5rem}
+h1{font-size:2rem;line-height:1.15;margin:.2rem 0 .35rem}
+h2{font-size:1rem;margin:1.6rem 0 .7rem;color:#27272a}
+.eyebrow{color:#71717a;font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.verdict-panel{border:2px solid #d4d4d8;border-radius:6px;background:#fff;padding:1.15rem 1.25rem}
+.verdict{display:inline-block;padding:.22rem .55rem;font-size:.78rem;font-weight:800;
+  border-radius:4px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.v-pass{background:#f4f4f5;color:#27272a;border:1px solid #d4d4d8}
+.v-warn{background:#fef3c7;color:#78350f;border:1px solid #d97706}
+.v-review{background:#ffedd5;color:#7c2d12;border:1px solid #ea580c}
+.v-fail{background:#fee2e2;color:#7f1d1d;border:1px solid #dc2626}
+.panel-pass{border-color:#d4d4d8}
+.panel-warn,.panel-review{border-color:#f59e0b;background:#fffbeb}
+.panel-fail{border-color:#dc2626;background:#fff1f2}
+.summary{font-size:1.02rem;margin:.35rem 0 0;font-weight:500}
+.quiet{color:#52525b}
+.dirty-warn{background:#fff7ed;border:1px solid #f97316;padding:.65rem .8rem;
+  border-radius:4px;margin:1rem 0 0;font-size:.92rem}
+.meta-table{border-collapse:collapse;margin:.5rem 0}
+.meta-table th,.meta-table td{padding:.2rem .75rem .2rem 0;vertical-align:top;font-size:.9rem}
+.meta-table th{color:#525252;font-weight:500;width:7rem}
+table{width:100%;border-collapse:collapse;margin:.75rem 0;font-size:.92rem;background:#fff}
+th{text-align:left;background:#f4f4f5;padding:.45rem .6rem;border:1px solid #d4d4d8}
+td{padding:.45rem .6rem;border:1px solid #d4d4d8;vertical-align:top;word-break:break-word}
+.sev-blocking{background:#fee2e2;color:#7f1d1d}
+.sev-warning{background:#fef3c7;color:#78350f}
+.sev-info{background:#f4f4f5;color:#3f3f46}
+.cs-pass{color:#065f46;font-weight:700}.cs-fail{color:#7f1d1d;font-weight:700}
+.cs-skip{color:#78350f}.cs-unknown{color:#525252;font-style:italic}
+.finding-card{background:#fff;border:1px solid #d4d4d8;border-left-width:5px;border-radius:5px;
+  padding:.8rem .95rem;margin:.7rem 0}
+.finding-card.sev-blocking{border-left-color:#dc2626}
+.finding-card.sev-warning{border-left-color:#f59e0b}
+.finding-card.sev-info{border-left-color:#a1a1aa}
+.finding-title{font-weight:800;margin:0 0 .2rem}
+.finding-path{margin:.15rem 0;color:#3f3f46}.finding-message{margin:.2rem 0;color:#27272a}
+.finding-why{margin:.2rem 0;color:#52525b}.meta{color:#737373;font-size:.8rem;margin:.25rem 0}
+.action-box{padding:1rem;border-radius:5px;margin:1rem 0}
+.action-fail{background:#fff1f2;border:2px solid #dc2626}
+.action-review{background:#fff7ed;border:2px solid #f97316}
+code{font-family:ui-monospace,monospace;font-size:.85rem;background:#f5f5f5;
+  padding:.1rem .25rem;border-radius:3px}
+ul{margin:.25rem 0;padding-left:1.5rem}
+li{margin:.15rem 0}
+footer{margin-top:2rem;border-top:1px solid #d4d4d4;padding-top:.5rem}details{margin:.25rem 0}
+summary{cursor:pointer;font-weight:600;color:#333}
+</style>
+</head>
+<body>
+<header>
+<div class="verdict-panel panel-fail">
+<div class="eyebrow">Bumperail Safety Report</div>
+<span class="verdict v-fail">FAIL</span>
+<h1>Problems found</h1>
+<p class="summary">3 blocking finding(s) must be resolved before approval.</p>
+<p class="quiet">3 changed files recorded in this verification.</p>
+<h2>Blocking problems</h2>
+<ul>
+<li><strong>AI changed files outside the approved area</strong>: Files outside allowed_paths under strict glob-v1 matching: app/payments/stripe_client.py; tests/test_payment_webhooks.py.</li>
+<li><strong>AI changed protected files</strong>: Files matching forbidden_paths under strict glob-v1 matching: app/payments/stripe_client.py matched forbidden_paths: app/payments/**; tests/test_payment_webhooks.py matched forbidden_paths: tests/test_payment_webhooks.py.</li>
+<li><strong>A test file was deleted</strong>: Deleted test file is blocking verification. <span class="meta">Path: <code>tests/test_payment_webhooks.py</code></span></li>
+</ul>
+</div>
+</header>
+
+<section>
+<h2>Human Action Required</h2>
+<div class="action-box action-fail">
+<p><strong>Blocking findings must be resolved before this work can be approved.</strong></p>
+<p>Resolution: Awaiting human decision</p>
+</div>
+</section>
+
+<section aria-label="Must fix before merging">
+<h2>Must fix before merging</h2>
+<article class="finding-card sev-blocking">
+<p class="finding-title">AI changed files outside the approved area</p>
+<p class="finding-message">Files outside allowed_paths under strict glob-v1 matching: app/payments/stripe_client.py; tests/test_payment_webhooks.py.</p>
+<p class="finding-why">This change was outside the approved task scope.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>allowed-path-enforcement</code></p>
+</article>
+<article class="finding-card sev-blocking">
+<p class="finding-title">AI changed protected files</p>
+<p class="finding-message">Files matching forbidden_paths under strict glob-v1 matching: app/payments/stripe_client.py matched forbidden_paths: app/payments/**; tests/test_payment_webhooks.py matched forbidden_paths: tests/test_payment_webhooks.py.</p>
+<p class="finding-why">This change touched an area the task contract protected.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>forbidden-path-enforcement</code></p>
+</article>
+<article class="finding-card sev-blocking">
+<p class="finding-title">A test file was deleted</p>
+<p class="finding-path">File: <code>tests/test_payment_webhooks.py</code></p>
+<p class="finding-message">Deleted test file is blocking verification.</p>
+<p class="finding-why">Deleted tests should be restored or justified before approval.</p>
+<p class="meta">Source: git status</p>
+<p class="meta">Finding code: <code>test-deletion-detected</code></p>
+</article>
+</section>
+<section aria-label="Recorded evidence">
+<h2>Recorded evidence</h2>
+<article class="finding-card sev-info">
+<p class="finding-title">Index loaded</p>
+<p class="finding-message">Loaded .bumperail/index.json.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>index-loaded</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Rules loaded</p>
+<p class="finding-message">Loaded .bumperail/rules.json.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>rules-loaded</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Branch task match</p>
+<p class="finding-message">Branch &#x27;BPR-1&#x27; matches active task &#x27;BPR-1&#x27;.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>branch-task-match</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Task contract loaded</p>
+<p class="finding-message">Loaded task contract for BPR-1.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>task-contract-loaded</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Task contract required fields</p>
+<p class="finding-message">All required task contract fields are present.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>task-contract-required-fields</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Linked issue id</p>
+<p class="finding-message">Linked issue id is 1.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>linked-issue-id</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Allowed_paths</p>
+<p class="finding-message">allowed_paths contains 2 path or policy entries.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>allowed_paths</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Forbidden_paths</p>
+<p class="finding-message">forbidden_paths contains 4 path or policy entries.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>forbidden_paths</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Must_read</p>
+<p class="finding-message">must_read contains 5 path or policy entries.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>must_read</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Non_goals</p>
+<p class="finding-message">non_goals contains 3 path or policy entries.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>non_goals</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Required_checks</p>
+<p class="finding-message">required_checks contains 1 path or policy entries.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>required_checks</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Task contract status valid</p>
+<p class="finding-message">Task status &#x27;active&#x27; is allowed.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>task-contract-status-valid</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Changed file matching mode</p>
+<p class="finding-message">Using strict glob-v1 matching against repository-relative POSIX paths. Changed-file mode: strict.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: bumperail validate</p>
+<p class="meta">Finding code: <code>changed-file-matching-mode</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Task contract fields</p>
+<p class="finding-path">File: <code>GitHub issue #1</code></p>
+<p class="finding-message">Task contract declares 2 allowed path patterns, 4 forbidden path patterns, and 1 required checks.</p>
+<p class="finding-why">Review this finding before approving the work.</p>
+<p class="meta">Source: task contract</p>
+<p class="meta">Finding code: <code>task-contract-fields</code></p>
+</article>
+<article class="finding-card sev-info">
+<p class="finding-title">Required check evidence is missing</p>
+<p class="finding-path">File: <code>GitHub issue #1</code></p>
+<p class="finding-message">Required checks are declared, but no satisfied-check evidence was found.</p>
+<p class="finding-why">Bumperail cannot confirm this check passed without evidence.</p>
+<p class="meta">Source: task contract</p>
+<p class="meta">Finding code: <code>required-checks-not-verified</code></p>
+</article>
+</section>
+
+<section>
+<h2>Required Checks</h2>
+<table>
+<tr><th>Command</th><th>Status</th><th>Evidence</th><th>Notes</th></tr>
+<tr>
+<td><code>python3 -m pytest</code></td>
+<td class="cs-unknown">no evidence found</td>
+<td></td>
+<td>No satisfied-check evidence was found for this required check.</td>
+</tr>
+</table>
+</section>
+
+<section>
+<h2>Changed Files</h2>
+<ul>
+<li><code>app/billing/display.py</code></li>
+<li><code>app/payments/stripe_client.py</code></li>
+<li><code>tests/test_payment_webhooks.py</code></li>
+</ul>
+</section>
+
+<section>
+<details>
+<summary>Technical details</summary>
+<table class="meta-table">
+<tr><th>Task</th><td><code>BPR-1</code></td></tr>
+<tr><th>Commit</th><td><code>6c3051090e3a</code></td></tr>
+<tr><th>Ref</th><td><code>6c3051090e3ae45187c0d20da2eb54cb952ae107</code></td></tr>
+<tr><th>Branch</th><td><code>BPR-1</code></td></tr>
+<tr><th>Timestamp</th><td>2026-05-18T12:51:30.605301+00:00</td></tr>
+</table>
+<p><strong>Failure types:</strong> <code>allowed-path-enforcement</code>, <code>forbidden-path-enforcement</code>, <code>test-deletion-detected</code></p>
+</details>
+</section>
+
+<footer>
+<p class="meta">Generated by bumperail 0.1.0</p>
+</footer>
+</body>
+</html>
